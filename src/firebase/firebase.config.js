@@ -6,14 +6,15 @@ import { getAuth } from "firebase/auth";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyDCMQQK_CtfYBvh7MNXTYcDC4B2bSGuAeA",
-  authDomain: "construction-9e9df.firebaseapp.com",
-  projectId: "construction-9e9df",
-  storageBucket: "construction-9e9df.firebasestorage.app",
-  messagingSenderId: "704555395461",
-  appId: "1:704555395461:web:f5e18600c771ef47eb7cec",
+const firebaseConfig = { 
+  apiKey : "AIzaSyBtozC3lnHzEmmOJgWZFpT4JbgyjLYOR-4" , 
+  authDomain : "amdeco-constraction.firebaseapp.com" , 
+  projectId : "amdeco-constraction" , 
+  storageBucket : "amdeco-constraction.firebasestorage.app" , 
+  messagingSenderId : "774265551333" , 
+  appId : "1:774265551333:web:537be512b25d5c90ed570c" 
 };
+
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);

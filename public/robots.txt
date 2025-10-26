@@ -3,11 +3,7 @@
 
 User-agent: *
 Allow: /
-Disallow: /admin-dashboard/
-Disallow: /user-dashboard/
-Disallow: /login
-Disallow: /register
-Disallow: /forgot-password
+
 
 # Sitemap location
 Sitemap: https://www.amdeco-renovation.fr/sitemap.xml
