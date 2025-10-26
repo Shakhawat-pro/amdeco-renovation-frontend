@@ -1,0 +1,16 @@
+# robots.txt for AM DECO
+# https://www.amdeco-renovation.fr/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard/
+Disallow: /user-dashboard/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+
+# Sitemap location
+Sitemap: https://www.amdeco-renovation.fr/sitemap.xml
+
+# Crawl-delay (optional, adjust as needed)
+Crawl-delay: 1

@@ -1,0 +1,191 @@
+
+
+// import "swiper/css";
+// import "swiper/css/pagination";
+
+// import { Autoplay, Pagination } from "swiper/modules";
+// import { Swiper, SwiperSlide } from "swiper/react";
+
+// // import banner from "/Banner.jpg";
+
+// const Testimonial = () => {
+//   const banner =
+//     "https://static.vecteezy.com/system/resources/previews/028/885/619/large_2x/modern-banner-background-design-banner-template-with-dynamic-wave-shapes-free-vector.jpg";
+//   return (
+//     <div>
+//       <section className="bg-gray-100 py-12 px-4 rounded-md">
+//         <Swiper
+//           slidesPerView={1}
+//           spaceBetween={20}
+//           pagination={{ clickable: true }}
+//           autoplay={{
+//             delay: 3000,
+//             disableOnInteraction: false,
+//           }}
+//           modules={[Pagination, Autoplay]}
+//           className="max-w-4xl mx-auto"
+//         >
+//           {/* Testimonial 1 */}
+
+//           <SwiperSlide>
+//             <div className="bg-white border-l-4 border-indigo-600 shadow-md rounded-lg p-5 lg:p-10 flex flex-col gap-4 min-h-[450px]">
+//               <div className="flex items-start gap-4">
+//                 <img
+//                   src={
+//                     banner ||
+//                     "https://static.vecteezy.com/system/resources/previews/028/885/619/large_2x/modern-banner-background-design-banner-template-with-dynamic-wave-shapes-free-vector.jpg"
+//                   }
+//                   alt="Client"
+//                   className="w-14 h-14 rounded-full object-cover"
+//                 />
+//                 <div>
+//                   <p className="font-semibold text-indigo-600">Alex P.</p>
+//                   <div className="text-yellow-500 text-base">★★★★★</div>
+//                 </div>
+//               </div>
+
+//               <p className="text-gray-700 text-justify">
+//                 Très bonne communication et réactivité. Je recommande sans
+//                 hésitation ! Très bonne communication et réactivité Très bonne
+//                 communication et réactivité Très bonne communication et
+//                 réactivité
+//               </p>
+//             </div>
+//           </SwiperSlide>
+
+//           {/* Testimonial 2 */}
+//           <SwiperSlide>
+//             <div className="bg-white border-l-4 border-blue-600 shadow-md rounded-lg p-8 lg:p-10 flex flex-col gap-4 min-h-[450px]">
+//               <div className="flex items-start gap-4">
+//                 <img
+//                   src={banner}
+//                   alt="Client"
+//                   className="w-14 h-14 rounded-full object-cover"
+//                 />
+//                 <div>
+//                   <p className="font-semibold text-blue-600">Alex P.</p>
+//                   <div className="text-yellow-500 text-base">★★★★★</div>
+//                 </div>
+//               </div>
+
+//               <p className="text-gray-700 text-justify">
+//                 Travail de qualité et équipe très professionnelle. Le résultat
+//                 est impeccable !
+//               </p>
+//             </div>
+//           </SwiperSlide>
+
+//           {/* Testimonial 3 */}
+
+//           <SwiperSlide>
+//             <div className="bg-white border-l-4 border-orange-600 shadow-md rounded-lg p-8 lg:p-10 flex flex-col gap-4 min-h-[450px]">
+//               <div className="flex items-start gap-4">
+//                 <img
+//                   src={banner}
+//                   alt="Client"
+//                   className="w-14 h-14 rounded-full object-cover"
+//                 />
+//                 <div>
+//                   <p className="font-semibold text-orange-600">Alex P.</p>
+//                   <div className="text-yellow-500 text-base">★★★★★</div>
+//                 </div>
+//               </div>
+
+//               <p className="text-gray-700 text-justify">
+//                 Une équipe à l'écoute et un travail parfait. Merci pour tout !
+//               </p>
+//             </div>
+//           </SwiperSlide>
+//         </Swiper>
+//       </section>
+//     </div>
+//   );
+// };
+
+// export default Testimonial;
+import "swiper/css";
+import "swiper/css/pagination";
+
+import { useEffect, useState } from "react";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+
+
+const TestimonialSlider = () => {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const axiosPublic = useAxiosPublic();
+
+  useEffect(() => {
+    const fetchAcceptedReviews = async () => {
+      try {
+        const res = await axiosPublic.get("/review?status=accepted"); // Only accepted reviews
+        setReviews(res.data || []);
+      } catch (err) {
+        console.error("Failed to fetch reviews", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAcceptedReviews();
+  }, [axiosPublic]);
+
+  if (loading) return <LoadingSpinner />;
+
+  if (!reviews.length)
+    return (
+      <div className="text-center p-10 text-gray-500">
+        No reviews found.
+      </div>
+    );
+
+  return (
+    <section className="bg-gray-100 py-12 px-4 rounded-md">
+      <h2 className="text-3xl font-bold text-center mb-8 text-orange-700">
+        Ils nous ont fait confiance
+      </h2>
+
+      <Swiper
+        slidesPerView={1}
+        spaceBetween={20}
+        pagination={{ clickable: true }}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+        }}
+        modules={[Pagination, Autoplay]}
+        className="max-w-4xl mx-auto"
+      >
+        {reviews.map((review) => (
+          <SwiperSlide key={review._id}>
+            <div className="bg-white border-l-4 border-orange-600 shadow-md rounded-lg p-8 lg:p-10 flex flex-col gap-4 min-h-[400px]">
+              <div className="flex items-start gap-4">
+                <img
+                  src={
+                    review.image ||
+                    "https://static.vecteezy.com/system/resources/previews/028/885/619/large_2x/modern-banner-background-design-banner-template-with-dynamic-wave-shapes-free-vector.jpg"
+                  }
+                  alt={review.name}
+                  className="w-14 h-14 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-semibold text-orange-600">{review.name}</p>
+                  <div className="text-yellow-500 text-base">
+                    {"★".repeat(review.rating) + "☆".repeat(5 - review.rating)}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-gray-700 text-justify">{review.message}</p>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </section>
+  );
+};
+
+export default TestimonialSlider;
